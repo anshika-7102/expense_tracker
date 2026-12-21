@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="app-header">
+            <h1>My Expense Tracker</h1>
+            <p class="subtitle">Track your money, manage your spending.</p>
+        </header>
+
+        <section class="summary-section" aria-label="Financial Summary">
+            <div class="summary-card income-card">
+                <h2>Total Income</h2>
+                <p id="total-income" class="summary-amount income-text">₹0.00</p>
+            </div>
+
+            <div class="summary-card expense-card">
+                <h2>Total Expenses</h2>
+                <p id="total-expenses" class="summary-amount expense-text">₹0.00</p>
+            </div>
+
+            <div class="summary-card balance-card">
+                <h2>Current Balance</h2>
+                <p id="current-balance" class="summary-amount balance-text">₹0.00</p>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <section class="card form-section">
+                <h2>Add Transaction</h2>
+
+                <form id="transaction-form" novalidate>
+                    <div class="form-group">
+                        <label for="type">Type</label>
+                        <select id="type" name="type" required>
+                            <option value="">-- Select Type --</option>
+                            <option value="Income">Income</option>
+                            <option value="Expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div id="category-group" class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" name="category" required>
+                            <option value="">-- Select Category --</option>
+                            <option value="Food">Food</option>
+                            <option value="Travel">Travel</option>
+                            <option value="Education">Education</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="description-label" for="description">Description</label>
+                        <input
+                            type="text"
+                            id="description"
+                            name="description"
+                            placeholder="e.g., Lunch, Bus Ticket, Books"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            name="amount"
+                            placeholder="e.g., 250"
+                            step="0.01"
+                            min="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+
+                    <p id="error-message" class="error-message" role="alert"></p>
+
+                    <button type="submit" class="btn-submit">Add Transaction</button>
+                </form>
+            </section>
+
+            <section class="card transactions-section">
+                <div class="transactions-header">
+                    <h2>Recent Transactions</h2>
+
+                    <div class="filter-group">
+                        <label for="filter-type">Filter:</label>
+                        <select id="filter-type" name="filter-type">
+                            <option value="All">All</option>
+                            <option value="Income">Income</option>
+                            <option value="Expense">Expense</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p id="empty-state" class="empty-state">
+                    No transactions yet. Add your first transaction!
+                </p>
+
+                <ul id="transaction-list" class="transaction-list"></ul>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
