@@ -24,9 +24,7 @@ const saveTransactions = () => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
 };
 
-const formatCurrency = (value) => {
-    return `₹${value.toFixed(2)}`;
-};
+const formatCurrency = (value) => `₹${value.toFixed(2)}`;
 
 function updateSummary() {
     const totalIncome = transactions
